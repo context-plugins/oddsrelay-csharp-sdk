@@ -26,8 +26,11 @@ public record Usage
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    /// <summary>
+    /// <c>remaining</c> and <c>limit</c> read <c>unlimited</c> on an unlimited account; null while the balance is unknown.
+    /// </summary>
     [JsonPropertyName("tokens")]
-    public required TokensVariantIjdflb Tokens
+    public required Tokens Tokens
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));

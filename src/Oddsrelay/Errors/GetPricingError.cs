@@ -17,7 +17,7 @@ public sealed class GetPricingError : ApiError
 
     private readonly Optional<Error429> _error429Value;
 
-    private readonly Optional<Error500Error> _error500ErrorValue;
+    private readonly Optional<Error500> _error500Value;
 
     private readonly Optional<Error503> _error503Value;
 
@@ -27,7 +27,7 @@ public sealed class GetPricingError : ApiError
         Optional<Error401> error401Value,
         Optional<Error403> error403Value,
         Optional<Error429> error429Value,
-        Optional<Error500Error> error500ErrorValue,
+        Optional<Error500> error500Value,
         Optional<Error503> error503Value,
         Optional<RawError> noContentValue,
         Optional<RawError> fallback) : base(fallback)
@@ -36,7 +36,7 @@ public sealed class GetPricingError : ApiError
         _error401Value = error401Value;
         _error403Value = error403Value;
         _error429Value = error429Value;
-        _error500ErrorValue = error500ErrorValue;
+        _error500Value = error500Value;
         _error503Value = error503Value;
         _noContentValue = noContentValue;
     }
@@ -53,8 +53,8 @@ public sealed class GetPricingError : ApiError
     private static GetPricingError AsError429(Error429 value) =>
         new(default, default, default, Optional<Error429>.Some(value), default, default, default, default);
 
-    private static GetPricingError AsError500Error(Error500Error value) =>
-        new(default, default, default, default, Optional<Error500Error>.Some(value), default, default, default);
+    private static GetPricingError AsError500(Error500 value) =>
+        new(default, default, default, default, Optional<Error500>.Some(value), default, default, default);
 
     private static GetPricingError AsError503(Error503 value) =>
         new(default, default, default, default, default, Optional<Error503>.Some(value), default, default);
@@ -73,8 +73,7 @@ public sealed class GetPricingError : ApiError
 
     public bool TryGetError429([NotNullWhen(true)] out Error429? value) => _error429Value.TryGetValue(out value);
 
-    public bool TryGetError500Error([NotNullWhen(true)] out Error500Error? value) =>
-        _error500ErrorValue.TryGetValue(out value);
+    public bool TryGetError500([NotNullWhen(true)] out Error500? value) => _error500Value.TryGetValue(out value);
 
     public bool TryGetError503([NotNullWhen(true)] out Error503? value) => _error503Value.TryGetValue(out value);
 
@@ -84,7 +83,7 @@ public sealed class GetPricingError : ApiError
         Func<Error401, TResult> onError401,
         Func<Error403, TResult> onError403,
         Func<Error429, TResult> onError429,
-        Func<Error500Error, TResult> onError500Error,
+        Func<Error500, TResult> onError500,
         Func<Error503, TResult> onError503,
         Func<RawError, TResult> onNoContent,
         Func<RawError, TResult> otherwise) =>
@@ -94,7 +93,7 @@ public sealed class GetPricingError : ApiError
             _ when TryGetError401(out var error401Value) => onError401(error401Value),
             _ when TryGetError403(out var error403Value) => onError403(error403Value),
             _ when TryGetError429(out var error429Value) => onError429(error429Value),
-            _ when TryGetError500Error(out var error500ErrorValue) => onError500Error(error500ErrorValue),
+            _ when TryGetError500(out var error500Value) => onError500(error500Value),
             _ when TryGetError503(out var error503Value) => onError503(error503Value),
             _ when TryGetNoContent(out var noContentValue) => onNoContent(noContentValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
@@ -105,7 +104,7 @@ public sealed class GetPricingError : ApiError
         Action<Error401> onError401,
         Action<Error403> onError403,
         Action<Error429> onError429,
-        Action<Error500Error> onError500Error,
+        Action<Error500> onError500,
         Action<Error503> onError503,
         Action<RawError> onNoContent,
         Action<RawError> otherwise)
@@ -114,7 +113,7 @@ public sealed class GetPricingError : ApiError
         else if (TryGetError401(out var error401Value)) onError401(error401Value);
         else if (TryGetError403(out var error403Value)) onError403(error403Value);
         else if (TryGetError429(out var error429Value)) onError429(error429Value);
-        else if (TryGetError500Error(out var error500ErrorValue)) onError500Error(error500ErrorValue);
+        else if (TryGetError500(out var error500Value)) onError500(error500Value);
         else if (TryGetError503(out var error503Value)) onError503(error503Value);
         else if (TryGetNoContent(out var noContentValue)) onNoContent(noContentValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
@@ -128,7 +127,7 @@ public sealed class GetPricingError : ApiError
             401 => response.Json<Error401>().As(AsError401),
             403 => response.Json<Error403>().As(AsError403),
             429 => response.Json<Error429>().As(AsError429),
-            500 => response.Json<Error500Error>().As(AsError500Error),
+            500 => response.Json<Error500>().As(AsError500),
             502 => response.RawBody().As(AsNoContent),
             503 => response.Json<Error503>().As(AsError503),
             _ => response.RawBody().As(AsFallback)

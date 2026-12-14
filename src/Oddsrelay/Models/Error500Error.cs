@@ -7,7 +7,7 @@ namespace Oddsrelay.Models;
 public record Error500Error
 {
     [JsonPropertyName("error")]
-    public required Error5 Error
+    public required ErrorWithCodeAsString Error
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));

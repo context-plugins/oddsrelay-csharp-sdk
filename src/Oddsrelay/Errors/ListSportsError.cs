@@ -13,36 +13,36 @@ public sealed class ListSportsError : ApiError
 
     private readonly Optional<Error401> _error401Value;
 
-    private readonly Optional<Error403> _error403Value;
+    private readonly Optional<Error403OddsRelayDiscoveryApi> _error403OddsRelayDiscoveryApiValue;
 
-    private readonly Optional<Error429> _error429Value;
+    private readonly Optional<Error404> _error404Value;
 
-    private readonly Optional<Error4292> _error4292Value;
+    private readonly Optional<Error429OddsRelayDiscoveryApi> _error429OddsRelayDiscoveryApiValue;
 
-    private readonly Optional<Error503> _error503Value;
+    private readonly Optional<Error500> _error500Value;
+
+    private readonly Optional<Error503OddsRelayDiscoveryApi> _error503OddsRelayDiscoveryApiValue;
 
     private readonly Optional<RawError> _noContentValue;
 
-    private readonly Optional<V2Sports404ErrorListSports> _v2Sports404ErrorListSportsValue;
-
     private ListSportsError(Optional<Error400> error400Value,
         Optional<Error401> error401Value,
-        Optional<Error403> error403Value,
-        Optional<Error429> error429Value,
-        Optional<Error4292> error4292Value,
-        Optional<Error503> error503Value,
+        Optional<Error403OddsRelayDiscoveryApi> error403OddsRelayDiscoveryApiValue,
+        Optional<Error404> error404Value,
+        Optional<Error429OddsRelayDiscoveryApi> error429OddsRelayDiscoveryApiValue,
+        Optional<Error500> error500Value,
+        Optional<Error503OddsRelayDiscoveryApi> error503OddsRelayDiscoveryApiValue,
         Optional<RawError> noContentValue,
-        Optional<V2Sports404ErrorListSports> v2Sports404ErrorListSportsValue,
         Optional<RawError> fallback) : base(fallback)
     {
         _error400Value = error400Value;
         _error401Value = error401Value;
-        _error403Value = error403Value;
-        _error429Value = error429Value;
-        _error4292Value = error4292Value;
-        _error503Value = error503Value;
+        _error403OddsRelayDiscoveryApiValue = error403OddsRelayDiscoveryApiValue;
+        _error404Value = error404Value;
+        _error429OddsRelayDiscoveryApiValue = error429OddsRelayDiscoveryApiValue;
+        _error500Value = error500Value;
+        _error503OddsRelayDiscoveryApiValue = error503OddsRelayDiscoveryApiValue;
         _noContentValue = noContentValue;
-        _v2Sports404ErrorListSportsValue = v2Sports404ErrorListSportsValue;
     }
 
     private static ListSportsError AsError400(Error400 value) =>
@@ -51,22 +51,37 @@ public sealed class ListSportsError : ApiError
     private static ListSportsError AsError401(Error401 value) =>
         new(default, Optional<Error401>.Some(value), default, default, default, default, default, default, default);
 
-    private static ListSportsError AsError403(Error403 value) =>
-        new(default, default, Optional<Error403>.Some(value), default, default, default, default, default, default);
+    private static ListSportsError AsError403OddsRelayDiscoveryApi(Error403OddsRelayDiscoveryApi value) =>
+        new(
+            default,
+            default,
+            Optional<Error403OddsRelayDiscoveryApi>.Some(value),
+            default,
+            default,
+            default,
+            default,
+            default,
+            default);
 
-    private static ListSportsError AsError429(Error429 value) =>
-        new(default, default, default, Optional<Error429>.Some(value), default, default, default, default, default);
+    private static ListSportsError AsError404(Error404 value) =>
+        new(default, default, default, Optional<Error404>.Some(value), default, default, default, default, default);
 
-    private static ListSportsError AsError4292(Error4292 value) =>
-        new(default, default, default, default, Optional<Error4292>.Some(value), default, default, default, default);
+    private static ListSportsError AsError429OddsRelayDiscoveryApi(Error429OddsRelayDiscoveryApi value) =>
+        new(
+            default,
+            default,
+            default,
+            default,
+            Optional<Error429OddsRelayDiscoveryApi>.Some(value),
+            default,
+            default,
+            default,
+            default);
 
-    private static ListSportsError AsError503(Error503 value) =>
-        new(default, default, default, default, default, Optional<Error503>.Some(value), default, default, default);
+    private static ListSportsError AsError500(Error500 value) =>
+        new(default, default, default, default, default, Optional<Error500>.Some(value), default, default, default);
 
-    private static ListSportsError AsNoContent(RawError value) =>
-        new(default, default, default, default, default, default, Optional<RawError>.Some(value), default, default);
-
-    private static ListSportsError AsV2Sports404ErrorListSports(V2Sports404ErrorListSports value) =>
+    private static ListSportsError AsError503OddsRelayDiscoveryApi(Error503OddsRelayDiscoveryApi value) =>
         new(
             default,
             default,
@@ -74,9 +89,12 @@ public sealed class ListSportsError : ApiError
             default,
             default,
             default,
+            Optional<Error503OddsRelayDiscoveryApi>.Some(value),
             default,
-            Optional<V2Sports404ErrorListSports>.Some(value),
             default);
+
+    private static ListSportsError AsNoContent(RawError value) =>
+        new(default, default, default, default, default, default, default, Optional<RawError>.Some(value), default);
 
     private static ListSportsError AsFallback(RawError value) =>
         new(default, default, default, default, default, default, default, default, Optional<RawError>.Some(value));
@@ -85,63 +103,74 @@ public sealed class ListSportsError : ApiError
 
     public bool TryGetError401([NotNullWhen(true)] out Error401? value) => _error401Value.TryGetValue(out value);
 
-    public bool TryGetError403([NotNullWhen(true)] out Error403? value) => _error403Value.TryGetValue(out value);
+    public bool TryGetError403OddsRelayDiscoveryApi([NotNullWhen(true)] out Error403OddsRelayDiscoveryApi? value) =>
+        _error403OddsRelayDiscoveryApiValue.TryGetValue(out value);
 
-    public bool TryGetError429([NotNullWhen(true)] out Error429? value) => _error429Value.TryGetValue(out value);
+    public bool TryGetError404([NotNullWhen(true)] out Error404? value) => _error404Value.TryGetValue(out value);
 
-    public bool TryGetError4292([NotNullWhen(true)] out Error4292? value) => _error4292Value.TryGetValue(out value);
+    public bool TryGetError429OddsRelayDiscoveryApi([NotNullWhen(true)] out Error429OddsRelayDiscoveryApi? value) =>
+        _error429OddsRelayDiscoveryApiValue.TryGetValue(out value);
 
-    public bool TryGetError503([NotNullWhen(true)] out Error503? value) => _error503Value.TryGetValue(out value);
+    public bool TryGetError500([NotNullWhen(true)] out Error500? value) => _error500Value.TryGetValue(out value);
+
+    public bool TryGetError503OddsRelayDiscoveryApi([NotNullWhen(true)] out Error503OddsRelayDiscoveryApi? value) =>
+        _error503OddsRelayDiscoveryApiValue.TryGetValue(out value);
 
     public bool TryGetNoContent([NotNullWhen(true)] out RawError? value) => _noContentValue.TryGetValue(out value);
 
-    public bool TryGetV2Sports404ErrorListSports([NotNullWhen(true)] out V2Sports404ErrorListSports? value) =>
-        _v2Sports404ErrorListSportsValue.TryGetValue(out value);
-
     public TResult Match<TResult>(Func<Error400, TResult> onError400,
         Func<Error401, TResult> onError401,
-        Func<Error403, TResult> onError403,
-        Func<Error429, TResult> onError429,
-        Func<Error4292, TResult> onError4292,
-        Func<Error503, TResult> onError503,
+        Func<Error403OddsRelayDiscoveryApi, TResult> onError403OddsRelayDiscoveryApi,
+        Func<Error404, TResult> onError404,
+        Func<Error429OddsRelayDiscoveryApi, TResult> onError429OddsRelayDiscoveryApi,
+        Func<Error500, TResult> onError500,
+        Func<Error503OddsRelayDiscoveryApi, TResult> onError503OddsRelayDiscoveryApi,
         Func<RawError, TResult> onNoContent,
-        Func<V2Sports404ErrorListSports, TResult> onV2Sports404ErrorListSports,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
             _ when TryGetError400(out var error400Value) => onError400(error400Value),
             _ when TryGetError401(out var error401Value) => onError401(error401Value),
-            _ when TryGetError403(out var error403Value) => onError403(error403Value),
-            _ when TryGetError429(out var error429Value) => onError429(error429Value),
-            _ when TryGetError4292(out var error4292Value) => onError4292(error4292Value),
-            _ when TryGetError503(out var error503Value) => onError503(error503Value),
+            _ when TryGetError403OddsRelayDiscoveryApi(
+                out var error403OddsRelayDiscoveryApiValue) => onError403OddsRelayDiscoveryApi(
+                error403OddsRelayDiscoveryApiValue),
+            _ when TryGetError404(out var error404Value) => onError404(error404Value),
+            _ when TryGetError429OddsRelayDiscoveryApi(
+                out var error429OddsRelayDiscoveryApiValue) => onError429OddsRelayDiscoveryApi(
+                error429OddsRelayDiscoveryApiValue),
+            _ when TryGetError500(out var error500Value) => onError500(error500Value),
+            _ when TryGetError503OddsRelayDiscoveryApi(
+                out var error503OddsRelayDiscoveryApiValue) => onError503OddsRelayDiscoveryApi(
+                error503OddsRelayDiscoveryApiValue),
             _ when TryGetNoContent(out var noContentValue) => onNoContent(noContentValue),
-            _ when TryGetV2Sports404ErrorListSports(
-                out var v2Sports404ErrorListSportsValue) => onV2Sports404ErrorListSports(
-                v2Sports404ErrorListSportsValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(ListSportsError)} holds no value.")
         };
 
     public void Match(Action<Error400> onError400,
         Action<Error401> onError401,
-        Action<Error403> onError403,
-        Action<Error429> onError429,
-        Action<Error4292> onError4292,
-        Action<Error503> onError503,
+        Action<Error403OddsRelayDiscoveryApi> onError403OddsRelayDiscoveryApi,
+        Action<Error404> onError404,
+        Action<Error429OddsRelayDiscoveryApi> onError429OddsRelayDiscoveryApi,
+        Action<Error500> onError500,
+        Action<Error503OddsRelayDiscoveryApi> onError503OddsRelayDiscoveryApi,
         Action<RawError> onNoContent,
-        Action<V2Sports404ErrorListSports> onV2Sports404ErrorListSports,
         Action<RawError> otherwise)
     {
         if (TryGetError400(out var error400Value)) onError400(error400Value);
         else if (TryGetError401(out var error401Value)) onError401(error401Value);
-        else if (TryGetError403(out var error403Value)) onError403(error403Value);
-        else if (TryGetError429(out var error429Value)) onError429(error429Value);
-        else if (TryGetError4292(out var error4292Value)) onError4292(error4292Value);
-        else if (TryGetError503(out var error503Value)) onError503(error503Value);
+        else if (TryGetError403OddsRelayDiscoveryApi(
+            out var error403OddsRelayDiscoveryApiValue)) onError403OddsRelayDiscoveryApi(
+            error403OddsRelayDiscoveryApiValue);
+        else if (TryGetError404(out var error404Value)) onError404(error404Value);
+        else if (TryGetError429OddsRelayDiscoveryApi(
+            out var error429OddsRelayDiscoveryApiValue)) onError429OddsRelayDiscoveryApi(
+            error429OddsRelayDiscoveryApiValue);
+        else if (TryGetError500(out var error500Value)) onError500(error500Value);
+        else if (TryGetError503OddsRelayDiscoveryApi(
+            out var error503OddsRelayDiscoveryApiValue)) onError503OddsRelayDiscoveryApi(
+            error503OddsRelayDiscoveryApiValue);
         else if (TryGetNoContent(out var noContentValue)) onNoContent(noContentValue);
-        else if (TryGetV2Sports404ErrorListSports(
-            out var v2Sports404ErrorListSportsValue)) onV2Sports404ErrorListSports(v2Sports404ErrorListSportsValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(ListSportsError)} holds no value.");
     }
@@ -149,14 +178,14 @@ public sealed class ListSportsError : ApiError
     private static Task<ListSportsError> Create(FailedResponse response) =>
         response.StatusCode switch
         {
-            400 => response.Json<Error429>().As(AsError429),
-            401 => response.Json<Error503>().As(AsError503),
-            403 => response.Json<Error4292>().As(AsError4292),
-            404 => response.Json<V2Sports404ErrorListSports>().As(AsV2Sports404ErrorListSports),
-            429 => response.Json<Error401>().As(AsError401),
-            500 => response.Json<Error400>().As(AsError400),
+            400 => response.Json<Error400>().As(AsError400),
+            401 => response.Json<Error401>().As(AsError401),
+            403 => response.Json<Error403OddsRelayDiscoveryApi>().As(AsError403OddsRelayDiscoveryApi),
+            404 => response.Json<Error404>().As(AsError404),
+            429 => response.Json<Error429OddsRelayDiscoveryApi>().As(AsError429OddsRelayDiscoveryApi),
+            500 => response.Json<Error500>().As(AsError500),
             502 => response.RawBody().As(AsNoContent),
-            503 => response.Json<Error403>().As(AsError403),
+            503 => response.Json<Error503OddsRelayDiscoveryApi>().As(AsError503OddsRelayDiscoveryApi),
             _ => response.RawBody().As(AsFallback)
         };
 

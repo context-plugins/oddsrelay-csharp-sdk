@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Net.Http;
 using System.Runtime.CompilerServices;
@@ -16,11 +17,13 @@ internal sealed class JsonSseResponse<TResponse> : IResponse<IAsyncEnumerable<TR
 {
     private readonly JsonSerializerOptions _options;
     private readonly byte[]? _sentinelBytes;
+    private readonly Func<SseFrame, byte[]> _readJson;
 
-    public JsonSseResponse(string? sentinel, JsonConverter? jsonConverter)
+    public JsonSseResponse(string? sentinel, JsonConverter? jsonConverter, Func<SseFrame, byte[]> readJson)
     {
         _sentinelBytes = sentinel is null ? null : Encoding.UTF8.GetBytes(sentinel);
         _options = jsonConverter.ToWebReadOptions();
+        _readJson = readJson;
     }
 
     public HttpCompletionOption Completion => HttpCompletionOption.ResponseHeadersRead;
@@ -33,14 +36,14 @@ internal sealed class JsonSseResponse<TResponse> : IResponse<IAsyncEnumerable<TR
 
         async IAsyncEnumerable<TResponse> Enumerate([EnumeratorCancellation] CancellationToken ct)
         {
-            await foreach (var data in SseFrameReader
+            await foreach (var frame in SseFrameReader
                                .EnumerateFrames(context, _sentinelBytes, ct)
                                .ConfigureAwait(false))
             {
                 TResponse value;
                 try
                 {
-                    value = JsonSerializer.Deserialize<TResponse>(data, _options)!;
+                    value = JsonSerializer.Deserialize<TResponse>(_readJson(frame), _options)!;
                 }
                 catch (JsonException ex)
                 {
@@ -57,8 +60,14 @@ internal sealed class JsonSseResponse<TResponse> : IResponse<IAsyncEnumerable<TR
 internal static class JsonSseResponse
 {
     public static JsonSseResponse<TResponse> Create<TResponse>(JsonConverter? converter = null) =>
-        new(null, converter);
+        new(null, converter, static frame => frame.Data);
 
     public static JsonSseResponse<TResponse> Create<TResponse>(string sentinel, JsonConverter? converter = null) =>
-        new(sentinel, converter);
+        new(sentinel, converter, static frame => frame.Data);
+
+    public static JsonSseResponse<TResponse> CreateItem<TResponse>(JsonConverter? converter = null) =>
+        new(null, converter, static frame => JsonSerializer.SerializeToUtf8Bytes(frame));
+
+    public static JsonSseResponse<TResponse> CreateItem<TResponse>(string sentinel, JsonConverter? converter = null) =>
+        new(sentinel, converter, static frame => JsonSerializer.SerializeToUtf8Bytes(frame));
 }

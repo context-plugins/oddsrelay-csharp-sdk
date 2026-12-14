@@ -16,7 +16,7 @@ public record RawEnvelope
     }
 
     [JsonPropertyName("data")]
-    public required IReadOnlyList<RawEvent1> Data
+    public required IReadOnlyList<RawEvent> Data
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));

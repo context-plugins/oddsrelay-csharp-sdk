@@ -38,7 +38,7 @@ public record MatchedOutcome
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("lay")]
-    public LayMatchedOutcome? Lay { get; init; }
+    public LayMatchedOutcomeOneOf? Lay { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

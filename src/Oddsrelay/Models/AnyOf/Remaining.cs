@@ -7,6 +7,9 @@ using Oddsrelay.Core.Models;
 
 namespace Oddsrelay.Models.AnyOf;
 
+/// <summary>
+/// Tokens left, <c>unlimited</c>, or null when unknown.
+/// </summary>
 [JsonConverter(typeof(RemainingConverter))]
 public record Remaining
 {
@@ -14,36 +17,25 @@ public record Remaining
 
     private readonly Optional<int> _intValue;
 
-    private readonly Optional<JsonElement?> _jsonElementValue;
-
     private readonly Optional<UnknownArm> _unknownValue;
 
-    private Remaining(Optional<string> stringValue,
-        Optional<int> intValue,
-        Optional<JsonElement?> jsonElementValue,
-        Optional<UnknownArm> unknownValue)
+    private Remaining(Optional<string> stringValue, Optional<int> intValue, Optional<UnknownArm> unknownValue)
     {
         _stringValue = stringValue;
         _intValue = intValue;
-        _jsonElementValue = jsonElementValue;
         _unknownValue = unknownValue;
     }
 
-    public static Remaining String(string value) => new(Optional<string>.Some(value), default, default, default);
+    public static Remaining String(string value) => new(Optional<string>.Some(value), default, default);
 
-    public static Remaining Int(int value) => new(default, Optional<int>.Some(value), default, default);
-
-    public static Remaining JsonElement(JsonElement? value) =>
-        new(default, default, Optional<JsonElement?>.Some(value), default);
+    public static Remaining Int(int value) => new(default, Optional<int>.Some(value), default);
 
     internal static Remaining Unknown(JsonElement value) =>
-        new(default, default, default, Optional<UnknownArm>.Some(new UnknownArm(value)));
+        new(default, default, Optional<UnknownArm>.Some(new UnknownArm(value)));
 
     public bool TryGetString([NotNullWhen(true)] out string? value) => _stringValue.TryGetValue(out value);
 
     public bool TryGetInt(out int value) => _intValue.TryGetValue(out value);
-
-    public bool TryGetJsonElement(out JsonElement? value) => _jsonElementValue.TryGetValue(out value);
 
     public bool TryGetUnknown(out JsonElement value) => _unknownValue.TryGetValue(out value);
 
@@ -53,25 +45,19 @@ public record Remaining
 
     public TResult Match<TResult>(Func<string, TResult> onString,
         Func<int, TResult> onInt,
-        Func<JsonElement?, TResult> onJsonElement,
         Func<JsonElement, TResult> otherwise) =>
         this switch
         {
             _ when TryGetString(out var stringValue) => onString(stringValue),
             _ when TryGetInt(out var intValue) => onInt(intValue),
-            _ when TryGetJsonElement(out var jsonElementValue) => onJsonElement(jsonElementValue),
             _ when TryGetUnknown(out var unknownValue) => otherwise(unknownValue),
             _ => throw new InvalidOperationException($"{nameof(Remaining)} holds no value.")
         };
 
-    public void Match(Action<string> onString,
-        Action<int> onInt,
-        Action<JsonElement?> onJsonElement,
-        Action<JsonElement> otherwise)
+    public void Match(Action<string> onString, Action<int> onInt, Action<JsonElement> otherwise)
     {
         if (TryGetString(out var stringValue)) onString(stringValue);
         else if (TryGetInt(out var intValue)) onInt(intValue);
-        else if (TryGetJsonElement(out var jsonElementValue)) onJsonElement(jsonElementValue);
         else if (TryGetUnknown(out var unknownValue)) otherwise(unknownValue);
         else throw new InvalidOperationException($"{nameof(Remaining)} holds no value.");
     }
@@ -89,8 +75,6 @@ public record Remaining
             _ when TryGetString(out var value) => other.TryGetString(out var otherValue)
                 && value.ValueEquals(otherValue),
             _ when TryGetInt(out var value) => other.TryGetInt(out var otherValue)
-                && value.ValueEquals(otherValue),
-            _ when TryGetJsonElement(out var value) => other.TryGetJsonElement(out var otherValue)
                 && value.ValueEquals(otherValue),
             _ when TryGetUnknown(out var value) => other.TryGetUnknown(out var otherValue)
                 && value.ValueEquals(otherValue),
@@ -113,14 +97,9 @@ public record Remaining
             hash.Add(1);
             hash.AddValue(intValue);
         }
-        else if (TryGetJsonElement(out var jsonElementValue))
-        {
-            hash.Add(2);
-            hash.AddValue(jsonElementValue);
-        }
         else if (TryGetUnknown(out var unknownValue))
         {
-            hash.Add(3);
+            hash.Add(2);
             hash.AddValue(unknownValue);
         }
 
@@ -146,10 +125,6 @@ file sealed class RemainingConverter : JsonConverter<Remaining>
                 return Remaining.Int(intValue);
             }
         }
-        if (JsonSerializer.TryDeserialize<JsonElement?>(root, options, out var jsonElementValue))
-        {
-            return Remaining.JsonElement(jsonElementValue);
-        }
         return Remaining.Unknown(root);
     }
 
@@ -162,10 +137,6 @@ file sealed class RemainingConverter : JsonConverter<Remaining>
         else if (value.TryGetInt(out var intValue))
         {
             JsonSerializer.Serialize(writer, intValue, options);
-        }
-        else if (value.TryGetJsonElement(out var jsonElementValue))
-        {
-            JsonSerializer.Serialize(writer, jsonElementValue, options);
         }
         else if (value.TryGetUnknown(out var unknownValue))
         {

@@ -4,13 +4,10 @@ using Oddsrelay.Core.Models;
 
 namespace Oddsrelay.Models;
 
-/// <summary>
-/// Every JSON 4xx and 5xx this API writes.
-/// </summary>
 public record Error500
 {
     [JsonPropertyName("error")]
-    public required Error5 Error
+    public required ErrorWithCodeAsString Error
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));

@@ -23,7 +23,7 @@ public record Regions
     }
 
     [JsonPropertyName("regions")]
-    public required IReadOnlyList<Regions1> RegionsValue
+    public required IReadOnlyList<RegionsWithCode> RegionsValue
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));

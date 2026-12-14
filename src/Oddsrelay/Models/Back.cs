@@ -1,4 +1,3 @@
-using System;
 using System.Text.Json.Serialization;
 using Oddsrelay.Core.Models;
 using Oddsrelay.Models.AnyOf;
@@ -14,11 +13,7 @@ public record Back
     public required string? Bookmaker { get; init; }
 
     [JsonPropertyName("price")]
-    public required Price Price
-    {
-        get;
-        init => field = value ?? throw new ArgumentNullException(nameof(value));
-    }
+    public required Price? Price { get; init; }
 
     /// <summary>
     /// The venue's page for this event.

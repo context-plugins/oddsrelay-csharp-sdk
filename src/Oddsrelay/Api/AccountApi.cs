@@ -28,16 +28,16 @@ public sealed class AccountApi
     }
 
     /// <summary>
-    /// getPricing
+    /// The price table
     /// </summary>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="V2PricingResponse"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="PriceTable"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetPricingError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// The price table every call is priced from, byte for byte. Free. <c>ETag</c> is its SHA-256 (<c>-gz</c> on the gzip copy); 304 on a match. Gzip unless refused.
     /// </remarks>
-    public Task<V2PricingResponse> GetPricing(RequestOptions? requestOptions = null,
+    public Task<PriceTable> GetPricing(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
             _server.Default("/v2/pricing"),
@@ -46,14 +46,14 @@ public sealed class AccountApi
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<V2PricingResponse>(),
+            JsonResponse.Create<PriceTable>(),
             GetPricingError.Response,
             AuthScheme.Any(_auth.BearerAuth, _auth.ApiKeyHeader),
             requestOptions,
             cancellationToken);
 
     /// <summary>
-    /// getUsage
+    /// Your plan, balance, key, flood cap and scope
     /// </summary>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>

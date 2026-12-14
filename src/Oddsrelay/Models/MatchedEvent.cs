@@ -34,11 +34,7 @@ public record MatchedEvent
     }
 
     [JsonPropertyName("commence_time")]
-    public required CommenceTime CommenceTime
-    {
-        get;
-        init => field = value ?? throw new ArgumentNullException(nameof(value));
-    }
+    public required CommenceTime? CommenceTime { get; init; }
 
     /// <summary>
     /// Team sports.
@@ -69,7 +65,7 @@ public record MatchedEvent
     public string? Venue { get; init; }
 
     [JsonPropertyName("markets")]
-    public required IReadOnlyList<Market11> Markets
+    public required IReadOnlyList<MarketMatchedEvent> Markets
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));

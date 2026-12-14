@@ -32,11 +32,7 @@ public record Event
     }
 
     [JsonPropertyName("commence_time")]
-    public required CommenceTime CommenceTime
-    {
-        get;
-        init => field = value ?? throw new ArgumentNullException(nameof(value));
-    }
+    public required CommenceTime? CommenceTime { get; init; }
 
     [JsonPropertyName("home_team")]
     public required string? HomeTeam { get; init; }
@@ -45,7 +41,7 @@ public record Event
     public required string? AwayTeam { get; init; }
 
     [JsonPropertyName("status")]
-    public required Status1 Status
+    public required StatusOddsRelayDiscoveryApi Status
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));

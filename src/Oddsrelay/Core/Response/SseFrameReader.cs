@@ -14,7 +14,7 @@ namespace Oddsrelay.Core.Response;
 
 internal static class SseFrameReader
 {
-    public static async IAsyncEnumerable<byte[]> EnumerateFrames(
+    public static async IAsyncEnumerable<SseFrame> EnumerateFrames(
         ResponseContext context,
         byte[]? sentinelBytes,
         [EnumeratorCancellation] CancellationToken cancellationToken)
@@ -84,11 +84,15 @@ internal static class SseFrameReader
                     if (!hasNext)
                         yield break;
 
-                    var data = enumerator.Current.Data;
-                    if (IsSentinel(data, sentinelBytes))
+                    var item = enumerator.Current;
+                    if (IsSentinel(item.Data, sentinelBytes))
                         yield break;
 
-                    yield return data;
+                    yield return new SseFrame
+                    {
+                        Event = item.EventType.Length == 0 ? SseParser.EventTypeDefault : item.EventType,
+                        Data = item.Data
+                    };
                 }
             }
         }

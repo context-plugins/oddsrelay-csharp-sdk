@@ -13,27 +13,27 @@ public record V2OddsRawResponse
 {
     private readonly Optional<Quote> _quoteValue;
 
-    private readonly Optional<IReadOnlyList<RawEvent1>> _listOfRawEvent1Value;
+    private readonly Optional<IReadOnlyList<RawEvent>> _listOfRawEventValue;
 
     private readonly Optional<RawEnvelope> _rawEnvelopeValue;
 
     private readonly Optional<UnknownArm> _unknownValue;
 
     private V2OddsRawResponse(Optional<Quote> quoteValue,
-        Optional<IReadOnlyList<RawEvent1>> listOfRawEvent1Value,
+        Optional<IReadOnlyList<RawEvent>> listOfRawEventValue,
         Optional<RawEnvelope> rawEnvelopeValue,
         Optional<UnknownArm> unknownValue)
     {
         _quoteValue = quoteValue;
-        _listOfRawEvent1Value = listOfRawEvent1Value;
+        _listOfRawEventValue = listOfRawEventValue;
         _rawEnvelopeValue = rawEnvelopeValue;
         _unknownValue = unknownValue;
     }
 
     public static V2OddsRawResponse Quote(Quote value) => new(Optional<Quote>.Some(value), default, default, default);
 
-    public static V2OddsRawResponse ListOfRawEvent1(IReadOnlyList<RawEvent1> value) =>
-        new(default, Optional<IReadOnlyList<RawEvent1>>.Some(value), default, default);
+    public static V2OddsRawResponse ListOfRawEvent(IReadOnlyList<RawEvent> value) =>
+        new(default, Optional<IReadOnlyList<RawEvent>>.Some(value), default, default);
 
     public static V2OddsRawResponse RawEnvelope(RawEnvelope value) =>
         new(default, default, Optional<RawEnvelope>.Some(value), default);
@@ -43,8 +43,8 @@ public record V2OddsRawResponse
 
     public bool TryGetQuote([NotNullWhen(true)] out Quote? value) => _quoteValue.TryGetValue(out value);
 
-    public bool TryGetListOfRawEvent1([NotNullWhen(true)] out IReadOnlyList<RawEvent1>? value) =>
-        _listOfRawEvent1Value.TryGetValue(out value);
+    public bool TryGetListOfRawEvent([NotNullWhen(true)] out IReadOnlyList<RawEvent>? value) =>
+        _listOfRawEventValue.TryGetValue(out value);
 
     public bool TryGetRawEnvelope([NotNullWhen(true)] out RawEnvelope? value) =>
         _rawEnvelopeValue.TryGetValue(out value);
@@ -56,25 +56,25 @@ public record V2OddsRawResponse
     public static implicit operator V2OddsRawResponse(RawEnvelope value) => RawEnvelope(value);
 
     public TResult Match<TResult>(Func<Quote, TResult> onQuote,
-        Func<IReadOnlyList<RawEvent1>, TResult> onListOfRawEvent1,
+        Func<IReadOnlyList<RawEvent>, TResult> onListOfRawEvent,
         Func<RawEnvelope, TResult> onRawEnvelope,
         Func<JsonElement, TResult> otherwise) =>
         this switch
         {
             _ when TryGetQuote(out var quoteValue) => onQuote(quoteValue),
-            _ when TryGetListOfRawEvent1(out var listOfRawEvent1Value) => onListOfRawEvent1(listOfRawEvent1Value),
+            _ when TryGetListOfRawEvent(out var listOfRawEventValue) => onListOfRawEvent(listOfRawEventValue),
             _ when TryGetRawEnvelope(out var rawEnvelopeValue) => onRawEnvelope(rawEnvelopeValue),
             _ when TryGetUnknown(out var unknownValue) => otherwise(unknownValue),
             _ => throw new InvalidOperationException($"{nameof(V2OddsRawResponse)} holds no value.")
         };
 
     public void Match(Action<Quote> onQuote,
-        Action<IReadOnlyList<RawEvent1>> onListOfRawEvent1,
+        Action<IReadOnlyList<RawEvent>> onListOfRawEvent,
         Action<RawEnvelope> onRawEnvelope,
         Action<JsonElement> otherwise)
     {
         if (TryGetQuote(out var quoteValue)) onQuote(quoteValue);
-        else if (TryGetListOfRawEvent1(out var listOfRawEvent1Value)) onListOfRawEvent1(listOfRawEvent1Value);
+        else if (TryGetListOfRawEvent(out var listOfRawEventValue)) onListOfRawEvent(listOfRawEventValue);
         else if (TryGetRawEnvelope(out var rawEnvelopeValue)) onRawEnvelope(rawEnvelopeValue);
         else if (TryGetUnknown(out var unknownValue)) otherwise(unknownValue);
         else throw new InvalidOperationException($"{nameof(V2OddsRawResponse)} holds no value.");
@@ -92,7 +92,7 @@ public record V2OddsRawResponse
         {
             _ when TryGetQuote(out var value) => other.TryGetQuote(out var otherValue)
                 && value.ValueEquals(otherValue),
-            _ when TryGetListOfRawEvent1(out var value) => other.TryGetListOfRawEvent1(out var otherValue)
+            _ when TryGetListOfRawEvent(out var value) => other.TryGetListOfRawEvent(out var otherValue)
                 && value.ValueEquals(otherValue),
             _ when TryGetRawEnvelope(out var value) => other.TryGetRawEnvelope(out var otherValue)
                 && value.ValueEquals(otherValue),
@@ -112,10 +112,10 @@ public record V2OddsRawResponse
             hash.Add(0);
             hash.AddValue(quoteValue);
         }
-        else if (TryGetListOfRawEvent1(out var listOfRawEvent1Value))
+        else if (TryGetListOfRawEvent(out var listOfRawEventValue))
         {
             hash.Add(1);
-            hash.AddValue(listOfRawEvent1Value);
+            hash.AddValue(listOfRawEventValue);
         }
         else if (TryGetRawEnvelope(out var rawEnvelopeValue))
         {
@@ -142,9 +142,9 @@ file sealed class V2OddsRawResponseConverter : JsonConverter<V2OddsRawResponse>
         {
             return V2OddsRawResponse.Quote(quoteValue);
         }
-        if (JsonSerializer.TryDeserialize<IReadOnlyList<RawEvent1>>(root, options, out var listOfRawEvent1Value))
+        if (JsonSerializer.TryDeserialize<IReadOnlyList<RawEvent>>(root, options, out var listOfRawEventValue))
         {
-            return V2OddsRawResponse.ListOfRawEvent1(listOfRawEvent1Value);
+            return V2OddsRawResponse.ListOfRawEvent(listOfRawEventValue);
         }
         if (JsonSerializer.TryDeserialize<RawEnvelope>(root, options, out var rawEnvelopeValue))
         {
@@ -159,9 +159,9 @@ file sealed class V2OddsRawResponseConverter : JsonConverter<V2OddsRawResponse>
         {
             JsonSerializer.Serialize(writer, quoteValue, options);
         }
-        else if (value.TryGetListOfRawEvent1(out var listOfRawEvent1Value))
+        else if (value.TryGetListOfRawEvent(out var listOfRawEventValue))
         {
-            JsonSerializer.Serialize(writer, listOfRawEvent1Value, options);
+            JsonSerializer.Serialize(writer, listOfRawEventValue, options);
         }
         else if (value.TryGetRawEnvelope(out var rawEnvelopeValue))
         {

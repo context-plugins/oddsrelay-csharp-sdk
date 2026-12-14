@@ -10,53 +10,52 @@ namespace Oddsrelay.Models.AnyOf;
 [JsonConverter(typeof(V2OddsEventResponseConverter))]
 public record V2OddsEventResponse
 {
-    private readonly Optional<RawEvent1> _rawEvent1Value;
+    private readonly Optional<RawEvent> _rawEventValue;
 
     private readonly Optional<Quote> _quoteValue;
 
     private readonly Optional<UnknownArm> _unknownValue;
 
-    private V2OddsEventResponse(Optional<RawEvent1> rawEvent1Value,
+    private V2OddsEventResponse(Optional<RawEvent> rawEventValue,
         Optional<Quote> quoteValue,
         Optional<UnknownArm> unknownValue)
     {
-        _rawEvent1Value = rawEvent1Value;
+        _rawEventValue = rawEventValue;
         _quoteValue = quoteValue;
         _unknownValue = unknownValue;
     }
 
-    public static V2OddsEventResponse RawEvent1(RawEvent1 value) =>
-        new(Optional<RawEvent1>.Some(value), default, default);
+    public static V2OddsEventResponse RawEvent(RawEvent value) => new(Optional<RawEvent>.Some(value), default, default);
 
     public static V2OddsEventResponse Quote(Quote value) => new(default, Optional<Quote>.Some(value), default);
 
     internal static V2OddsEventResponse Unknown(JsonElement value) =>
         new(default, default, Optional<UnknownArm>.Some(new UnknownArm(value)));
 
-    public bool TryGetRawEvent1([NotNullWhen(true)] out RawEvent1? value) => _rawEvent1Value.TryGetValue(out value);
+    public bool TryGetRawEvent([NotNullWhen(true)] out RawEvent? value) => _rawEventValue.TryGetValue(out value);
 
     public bool TryGetQuote([NotNullWhen(true)] out Quote? value) => _quoteValue.TryGetValue(out value);
 
     public bool TryGetUnknown(out JsonElement value) => _unknownValue.TryGetValue(out value);
 
-    public static implicit operator V2OddsEventResponse(RawEvent1 value) => RawEvent1(value);
+    public static implicit operator V2OddsEventResponse(RawEvent value) => RawEvent(value);
 
     public static implicit operator V2OddsEventResponse(Quote value) => Quote(value);
 
-    public TResult Match<TResult>(Func<RawEvent1, TResult> onRawEvent1,
+    public TResult Match<TResult>(Func<RawEvent, TResult> onRawEvent,
         Func<Quote, TResult> onQuote,
         Func<JsonElement, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetRawEvent1(out var rawEvent1Value) => onRawEvent1(rawEvent1Value),
+            _ when TryGetRawEvent(out var rawEventValue) => onRawEvent(rawEventValue),
             _ when TryGetQuote(out var quoteValue) => onQuote(quoteValue),
             _ when TryGetUnknown(out var unknownValue) => otherwise(unknownValue),
             _ => throw new InvalidOperationException($"{nameof(V2OddsEventResponse)} holds no value.")
         };
 
-    public void Match(Action<RawEvent1> onRawEvent1, Action<Quote> onQuote, Action<JsonElement> otherwise)
+    public void Match(Action<RawEvent> onRawEvent, Action<Quote> onQuote, Action<JsonElement> otherwise)
     {
-        if (TryGetRawEvent1(out var rawEvent1Value)) onRawEvent1(rawEvent1Value);
+        if (TryGetRawEvent(out var rawEventValue)) onRawEvent(rawEventValue);
         else if (TryGetQuote(out var quoteValue)) onQuote(quoteValue);
         else if (TryGetUnknown(out var unknownValue)) otherwise(unknownValue);
         else throw new InvalidOperationException($"{nameof(V2OddsEventResponse)} holds no value.");
@@ -72,7 +71,7 @@ public record V2OddsEventResponse
 
         return this switch
         {
-            _ when TryGetRawEvent1(out var value) => other.TryGetRawEvent1(out var otherValue)
+            _ when TryGetRawEvent(out var value) => other.TryGetRawEvent(out var otherValue)
                 && value.ValueEquals(otherValue),
             _ when TryGetQuote(out var value) => other.TryGetQuote(out var otherValue)
                 && value.ValueEquals(otherValue),
@@ -87,10 +86,10 @@ public record V2OddsEventResponse
         var hash = new HashCode();
         hash.Add(EqualityContract);
 
-        if (TryGetRawEvent1(out var rawEvent1Value))
+        if (TryGetRawEvent(out var rawEventValue))
         {
             hash.Add(0);
-            hash.AddValue(rawEvent1Value);
+            hash.AddValue(rawEventValue);
         }
         else if (TryGetQuote(out var quoteValue))
         {
@@ -115,9 +114,9 @@ file sealed class V2OddsEventResponseConverter : JsonConverter<V2OddsEventRespon
     {
         using var doc = JsonDocument.ParseValue(ref reader);
         var root = doc.RootElement;
-        if (JsonSerializer.TryDeserialize<RawEvent1>(root, options, out var rawEvent1Value))
+        if (JsonSerializer.TryDeserialize<RawEvent>(root, options, out var rawEventValue))
         {
-            return V2OddsEventResponse.RawEvent1(rawEvent1Value);
+            return V2OddsEventResponse.RawEvent(rawEventValue);
         }
         if (JsonSerializer.TryDeserialize<Quote>(root, options, out var quoteValue))
         {
@@ -128,9 +127,9 @@ file sealed class V2OddsEventResponseConverter : JsonConverter<V2OddsEventRespon
 
     public override void Write(Utf8JsonWriter writer, V2OddsEventResponse value, JsonSerializerOptions options)
     {
-        if (value.TryGetRawEvent1(out var rawEvent1Value))
+        if (value.TryGetRawEvent(out var rawEventValue))
         {
-            JsonSerializer.Serialize(writer, rawEvent1Value, options);
+            JsonSerializer.Serialize(writer, rawEventValue, options);
         }
         else if (value.TryGetQuote(out var quoteValue))
         {

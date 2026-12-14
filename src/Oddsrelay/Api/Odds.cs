@@ -30,7 +30,7 @@ public sealed class Odds
     }
 
     /// <summary>
-    /// getMatchedBoard
+    /// A matched board
     /// </summary>
     /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
@@ -81,7 +81,7 @@ public sealed class Odds
             cancellationToken);
 
     /// <summary>
-    /// getRawBoard
+    /// The raw board, paged
     /// </summary>
     /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
@@ -141,7 +141,7 @@ public sealed class Odds
             cancellationToken);
 
     /// <summary>
-    /// getRawEvent
+    /// One event from the raw board
     /// </summary>
     /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>

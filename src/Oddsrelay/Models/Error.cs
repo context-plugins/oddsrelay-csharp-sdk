@@ -9,6 +9,9 @@ namespace Oddsrelay.Models;
 
 public record Error
 {
+    /// <summary>
+    /// Stable machine code; branch on this, never on <c>message</c>.
+    /// </summary>
     [JsonPropertyName("code")]
     public required Code Code
     {
@@ -36,6 +39,9 @@ public record Error
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    /// <summary>
+    /// Scope 403s only: which axis refused (<c>not_in_key_scope</c> and <c>product_not_in_region</c> product; <c>region_not_in_scope</c> and <c>bookmaker_not_in_region</c> region; <c>schema_not_in_scope</c> schema).
+    /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("type")]
     public TypeEnum? Type { get; init; }
@@ -54,6 +60,9 @@ public record Error
     [JsonPropertyName("products")]
     public IReadOnlyList<string>? Products { get; init; }
 
+    /// <summary>
+    /// <c>account_suspended</c> only.
+    /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("reason")]
     public Reason? Reason { get; init; }

@@ -27,7 +27,7 @@ public record CoverageSummary
     }
 
     [JsonPropertyName("products")]
-    public required IReadOnlyDictionary<string, IReadOnlyDictionary<string, JsonElement>> Products
+    public required IReadOnlyDictionary<string, JsonElement> Products
     {
         get;
         init => field = (value ?? throw new ArgumentNullException(nameof(value))).ToOrdinalDictionary();

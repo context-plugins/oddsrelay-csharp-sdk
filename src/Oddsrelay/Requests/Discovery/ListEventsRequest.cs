@@ -20,12 +20,12 @@ public sealed record ListEventsRequest
     /// <summary>
     /// <c>envelope</c> (default): <c>{meta, data}</c>. <c>bare</c>: the <c>data</c> array alone, <c>meta</c> moved to <c>X-*</c> headers.
     /// </summary>
-    public FormatVariantXdiqbb? Format { get; init; }
+    public Format Format { get; init; } = Format.Envelope;
 
     /// <summary>
     /// <c>iso</c> (default, ISO-8601 UTC) or <c>unix</c> (integer epoch seconds) for <c>commence_time</c>, <c>processed_at</c> and <c>last_update</c>. <c>standard</c> and <c>dutching</c> serve iso only: anything else is 400.
     /// </summary>
-    public DateFormatVariantYtqjes? DateFormat { get; init; }
+    public DateFormat DateFormat { get; init; } = DateFormat.Iso;
 
     /// <summary>
     /// The previous page's <c>meta.next_cursor</c> (or <c>X-Next-Cursor</c>). A cursor is bound to no account and expires 300 s after it was issued: 400 <c>cursor expired: start again from the first page</c>; any other shape 400 <c>cursor not recognised: start again from the first page</c>.

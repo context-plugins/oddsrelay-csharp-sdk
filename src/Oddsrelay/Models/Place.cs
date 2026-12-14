@@ -15,11 +15,7 @@ public record Place
     }
 
     [JsonPropertyName("price")]
-    public required Price Price
-    {
-        get;
-        init => field = value ?? throw new ArgumentNullException(nameof(value));
-    }
+    public required Price? Price { get; init; }
 
     /// <summary>
     /// Money available at that lay price.

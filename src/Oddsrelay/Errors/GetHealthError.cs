@@ -13,31 +13,31 @@ public sealed class GetHealthError : ApiError
 
     private readonly Optional<Error401> _error401Value;
 
-    private readonly Optional<Error403> _error403Value;
+    private readonly Optional<Error403OddsRelayDiscoveryApi> _error403OddsRelayDiscoveryApiValue;
 
     private readonly Optional<Error429> _error429Value;
 
-    private readonly Optional<Error500Error> _error500ErrorValue;
+    private readonly Optional<Error500> _error500Value;
 
-    private readonly Optional<Error503> _error503Value;
+    private readonly Optional<Error503OddsRelayDiscoveryApi> _error503OddsRelayDiscoveryApiValue;
 
     private readonly Optional<RawError> _noContentValue;
 
     private GetHealthError(Optional<Error400> error400Value,
         Optional<Error401> error401Value,
-        Optional<Error403> error403Value,
+        Optional<Error403OddsRelayDiscoveryApi> error403OddsRelayDiscoveryApiValue,
         Optional<Error429> error429Value,
-        Optional<Error500Error> error500ErrorValue,
-        Optional<Error503> error503Value,
+        Optional<Error500> error500Value,
+        Optional<Error503OddsRelayDiscoveryApi> error503OddsRelayDiscoveryApiValue,
         Optional<RawError> noContentValue,
         Optional<RawError> fallback) : base(fallback)
     {
         _error400Value = error400Value;
         _error401Value = error401Value;
-        _error403Value = error403Value;
+        _error403OddsRelayDiscoveryApiValue = error403OddsRelayDiscoveryApiValue;
         _error429Value = error429Value;
-        _error500ErrorValue = error500ErrorValue;
-        _error503Value = error503Value;
+        _error500Value = error500Value;
+        _error503OddsRelayDiscoveryApiValue = error503OddsRelayDiscoveryApiValue;
         _noContentValue = noContentValue;
     }
 
@@ -47,17 +47,33 @@ public sealed class GetHealthError : ApiError
     private static GetHealthError AsError401(Error401 value) =>
         new(default, Optional<Error401>.Some(value), default, default, default, default, default, default);
 
-    private static GetHealthError AsError403(Error403 value) =>
-        new(default, default, Optional<Error403>.Some(value), default, default, default, default, default);
+    private static GetHealthError AsError403OddsRelayDiscoveryApi(Error403OddsRelayDiscoveryApi value) =>
+        new(
+            default,
+            default,
+            Optional<Error403OddsRelayDiscoveryApi>.Some(value),
+            default,
+            default,
+            default,
+            default,
+            default);
 
     private static GetHealthError AsError429(Error429 value) =>
         new(default, default, default, Optional<Error429>.Some(value), default, default, default, default);
 
-    private static GetHealthError AsError500Error(Error500Error value) =>
-        new(default, default, default, default, Optional<Error500Error>.Some(value), default, default, default);
+    private static GetHealthError AsError500(Error500 value) =>
+        new(default, default, default, default, Optional<Error500>.Some(value), default, default, default);
 
-    private static GetHealthError AsError503(Error503 value) =>
-        new(default, default, default, default, default, Optional<Error503>.Some(value), default, default);
+    private static GetHealthError AsError503OddsRelayDiscoveryApi(Error503OddsRelayDiscoveryApi value) =>
+        new(
+            default,
+            default,
+            default,
+            default,
+            default,
+            Optional<Error503OddsRelayDiscoveryApi>.Some(value),
+            default,
+            default);
 
     private static GetHealthError AsNoContent(RawError value) =>
         new(default, default, default, default, default, default, Optional<RawError>.Some(value), default);
@@ -69,33 +85,38 @@ public sealed class GetHealthError : ApiError
 
     public bool TryGetError401([NotNullWhen(true)] out Error401? value) => _error401Value.TryGetValue(out value);
 
-    public bool TryGetError403([NotNullWhen(true)] out Error403? value) => _error403Value.TryGetValue(out value);
+    public bool TryGetError403OddsRelayDiscoveryApi([NotNullWhen(true)] out Error403OddsRelayDiscoveryApi? value) =>
+        _error403OddsRelayDiscoveryApiValue.TryGetValue(out value);
 
     public bool TryGetError429([NotNullWhen(true)] out Error429? value) => _error429Value.TryGetValue(out value);
 
-    public bool TryGetError500Error([NotNullWhen(true)] out Error500Error? value) =>
-        _error500ErrorValue.TryGetValue(out value);
+    public bool TryGetError500([NotNullWhen(true)] out Error500? value) => _error500Value.TryGetValue(out value);
 
-    public bool TryGetError503([NotNullWhen(true)] out Error503? value) => _error503Value.TryGetValue(out value);
+    public bool TryGetError503OddsRelayDiscoveryApi([NotNullWhen(true)] out Error503OddsRelayDiscoveryApi? value) =>
+        _error503OddsRelayDiscoveryApiValue.TryGetValue(out value);
 
     public bool TryGetNoContent([NotNullWhen(true)] out RawError? value) => _noContentValue.TryGetValue(out value);
 
     public TResult Match<TResult>(Func<Error400, TResult> onError400,
         Func<Error401, TResult> onError401,
-        Func<Error403, TResult> onError403,
+        Func<Error403OddsRelayDiscoveryApi, TResult> onError403OddsRelayDiscoveryApi,
         Func<Error429, TResult> onError429,
-        Func<Error500Error, TResult> onError500Error,
-        Func<Error503, TResult> onError503,
+        Func<Error500, TResult> onError500,
+        Func<Error503OddsRelayDiscoveryApi, TResult> onError503OddsRelayDiscoveryApi,
         Func<RawError, TResult> onNoContent,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
             _ when TryGetError400(out var error400Value) => onError400(error400Value),
             _ when TryGetError401(out var error401Value) => onError401(error401Value),
-            _ when TryGetError403(out var error403Value) => onError403(error403Value),
+            _ when TryGetError403OddsRelayDiscoveryApi(
+                out var error403OddsRelayDiscoveryApiValue) => onError403OddsRelayDiscoveryApi(
+                error403OddsRelayDiscoveryApiValue),
             _ when TryGetError429(out var error429Value) => onError429(error429Value),
-            _ when TryGetError500Error(out var error500ErrorValue) => onError500Error(error500ErrorValue),
-            _ when TryGetError503(out var error503Value) => onError503(error503Value),
+            _ when TryGetError500(out var error500Value) => onError500(error500Value),
+            _ when TryGetError503OddsRelayDiscoveryApi(
+                out var error503OddsRelayDiscoveryApiValue) => onError503OddsRelayDiscoveryApi(
+                error503OddsRelayDiscoveryApiValue),
             _ when TryGetNoContent(out var noContentValue) => onNoContent(noContentValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(GetHealthError)} holds no value.")
@@ -103,19 +124,23 @@ public sealed class GetHealthError : ApiError
 
     public void Match(Action<Error400> onError400,
         Action<Error401> onError401,
-        Action<Error403> onError403,
+        Action<Error403OddsRelayDiscoveryApi> onError403OddsRelayDiscoveryApi,
         Action<Error429> onError429,
-        Action<Error500Error> onError500Error,
-        Action<Error503> onError503,
+        Action<Error500> onError500,
+        Action<Error503OddsRelayDiscoveryApi> onError503OddsRelayDiscoveryApi,
         Action<RawError> onNoContent,
         Action<RawError> otherwise)
     {
         if (TryGetError400(out var error400Value)) onError400(error400Value);
         else if (TryGetError401(out var error401Value)) onError401(error401Value);
-        else if (TryGetError403(out var error403Value)) onError403(error403Value);
+        else if (TryGetError403OddsRelayDiscoveryApi(
+            out var error403OddsRelayDiscoveryApiValue)) onError403OddsRelayDiscoveryApi(
+            error403OddsRelayDiscoveryApiValue);
         else if (TryGetError429(out var error429Value)) onError429(error429Value);
-        else if (TryGetError500Error(out var error500ErrorValue)) onError500Error(error500ErrorValue);
-        else if (TryGetError503(out var error503Value)) onError503(error503Value);
+        else if (TryGetError500(out var error500Value)) onError500(error500Value);
+        else if (TryGetError503OddsRelayDiscoveryApi(
+            out var error503OddsRelayDiscoveryApiValue)) onError503OddsRelayDiscoveryApi(
+            error503OddsRelayDiscoveryApiValue);
         else if (TryGetNoContent(out var noContentValue)) onNoContent(noContentValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(GetHealthError)} holds no value.");
@@ -126,11 +151,11 @@ public sealed class GetHealthError : ApiError
         {
             400 => response.Json<Error400>().As(AsError400),
             401 => response.Json<Error401>().As(AsError401),
-            403 => response.Json<Error403>().As(AsError403),
+            403 => response.Json<Error403OddsRelayDiscoveryApi>().As(AsError403OddsRelayDiscoveryApi),
             429 => response.Json<Error429>().As(AsError429),
-            500 => response.Json<Error500Error>().As(AsError500Error),
+            500 => response.Json<Error500>().As(AsError500),
             502 => response.RawBody().As(AsNoContent),
-            503 => response.Json<Error503>().As(AsError503),
+            503 => response.Json<Error503OddsRelayDiscoveryApi>().As(AsError503OddsRelayDiscoveryApi),
             _ => response.RawBody().As(AsFallback)
         };
 

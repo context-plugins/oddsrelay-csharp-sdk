@@ -1,4 +1,3 @@
-using System;
 using System.Text.Json.Serialization;
 using Oddsrelay.Core.Models;
 using Oddsrelay.Models.AnyOf;
@@ -14,18 +13,10 @@ public record Tokens
     public required int? Used { get; init; }
 
     [JsonPropertyName("remaining")]
-    public required Remaining Remaining
-    {
-        get;
-        init => field = value ?? throw new ArgumentNullException(nameof(value));
-    }
+    public required Remaining? Remaining { get; init; }
 
     [JsonPropertyName("limit")]
-    public required Limit Limit
-    {
-        get;
-        init => field = value ?? throw new ArgumentNullException(nameof(value));
-    }
+    public required Limit? Limit { get; init; }
 
     /// <summary>
     /// When the pool resets; on a trial, the trial's end when that comes first.

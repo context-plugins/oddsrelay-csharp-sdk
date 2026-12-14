@@ -31,14 +31,14 @@ internal sealed class PlainTextSseResponse<TResponse> : IResponse<IAsyncEnumerab
 
         async IAsyncEnumerable<TResponse> Enumerate([EnumeratorCancellation] CancellationToken ct)
         {
-            await foreach (var data in SseFrameReader
+            await foreach (var frame in SseFrameReader
                                .EnumerateFrames(context, _sentinelBytes, ct)
                                .ConfigureAwait(false))
             {
                 TResponse value;
                 try
                 {
-                    value = _map(Encoding.UTF8.GetString(data));
+                    value = _map(Encoding.UTF8.GetString(frame.Data));
                 }
                 catch (OperationCanceledException) when (ct.IsCancellationRequested)
                 {

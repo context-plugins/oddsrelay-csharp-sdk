@@ -10,7 +10,7 @@ public sealed record GetMatchedBoardRequest
     /// <summary>
     /// A matched board: <c>standard</c>, <c>2up</c>, <c>dutching</c>, <c>each-way</c>, <c>extra-place</c> or <c>bog</c>. The aliases <c>two-up</c>, <c>each_way</c> and <c>extra_place</c> are accepted and served as their canonical slug. Anything else is 404 <c>unknown_type</c>.
     /// </summary>
-    public required Type2GetMatchedBoard Type { get; init; }
+    public required TypeGetMatchedBoard Type { get; init; }
 
     /// <summary>
     /// ONE lowercase region code (<c>/v2/regions</c> lists yours). Missing means <c>uk</c>: on a data route only when your key covers <c>uk</c>, else 400 <c>region_required</c> naming a code your key has; on discovery and keyless routes always. A comma list, the parameter sent twice or an uppercase code is 400 <c>bad_request</c>; an unknown code, or one with no live bookmaker here, is 404 <c>unknown_region</c>.
@@ -20,17 +20,17 @@ public sealed record GetMatchedBoardRequest
     /// <summary>
     /// <c>envelope</c> (default): <c>{meta, data}</c>. <c>bare</c>: the <c>data</c> array alone, <c>meta</c> moved to <c>X-*</c> headers.
     /// </summary>
-    public FormatVariantXdiqbb? Format { get; init; }
+    public Format Format { get; init; } = Format.Envelope;
 
     /// <summary>
     /// <c>decimal</c> (default) or <c>american</c> (a signed integer; null for a price at or below 1.0). <c>standard</c> and <c>dutching</c> serve decimal only: anything else is 400.
     /// </summary>
-    public OddsFormatVariantAcddzc? OddsFormat { get; init; }
+    public OddsFormat OddsFormat { get; init; } = OddsFormat.Decimal;
 
     /// <summary>
     /// <c>iso</c> (default, ISO-8601 UTC) or <c>unix</c> (integer epoch seconds) for <c>commence_time</c>, <c>processed_at</c> and <c>last_update</c>. <c>standard</c> and <c>dutching</c> serve iso only: anything else is 400.
     /// </summary>
-    public DateFormatVariantYtqjes? DateFormat { get; init; }
+    public DateFormat DateFormat { get; init; } = DateFormat.Iso;
 
     /// <summary>
     /// <c>true</c> (also <c>1</c>, <c>yes</c>, <c>on</c>): price this exact request instead of serving it. 200 <c>{cost, remaining, rate_card}</c>, free, every check before the price still applies; any other value is an ordinary request.

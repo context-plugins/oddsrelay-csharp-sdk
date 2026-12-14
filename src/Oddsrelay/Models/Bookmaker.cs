@@ -31,14 +31,10 @@ public record Bookmaker
     }
 
     /// <summary>
-    /// The newest <c>last_update</c> of the venue's markets, or later: it also moves when one of its markets is withdrawn, and never goes backwards while the venue stays.
+    /// The newest <c>last_update</c> of the venue's markets.
     /// </summary>
     [JsonPropertyName("last_update")]
-    public required LastUpdate LastUpdate
-    {
-        get;
-        init => field = value ?? throw new ArgumentNullException(nameof(value));
-    }
+    public required LastUpdate? LastUpdate { get; init; }
 
     /// <summary>
     /// <c>includeLinks=true</c> only.

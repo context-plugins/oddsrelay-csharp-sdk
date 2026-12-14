@@ -17,11 +17,7 @@ public record Quote
     /// Tokens left, <c>unlimited</c>, or null when unknown.
     /// </summary>
     [JsonPropertyName("remaining")]
-    public required RemainingQuote Remaining
-    {
-        get;
-        init => field = value ?? throw new ArgumentNullException(nameof(value));
-    }
+    public required Remaining? Remaining { get; init; }
 
     [JsonPropertyName("rate_card")]
     public required string RateCard

@@ -33,7 +33,7 @@ public sealed class Service
     }
 
     /// <summary>
-    /// getCoverage
+    /// Coverage per venue and sport
     /// </summary>
     /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
@@ -60,7 +60,7 @@ public sealed class Service
             cancellationToken);
 
     /// <summary>
-    /// getHealth
+    /// Board freshness
     /// </summary>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
@@ -85,7 +85,7 @@ public sealed class Service
             cancellationToken);
 
     /// <summary>
-    /// getLiveness
+    /// Liveness, keyless
     /// </summary>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
@@ -110,7 +110,7 @@ public sealed class Service
             cancellationToken);
 
     /// <summary>
-    /// getOpenApi
+    /// This document, keyless
     /// </summary>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
@@ -135,44 +135,17 @@ public sealed class Service
             cancellationToken);
 
     /// <summary>
-    /// getSpotlight
+    /// Product status, keyless
     /// </summary>
     /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Spotlight"/> instance.</returns>
-    /// <exception cref="ApiException{TError}"> of <see cref="GetSpotlightError"/> when the server returns an error response.</exception>
-    /// <remarks>
-    /// THE OddsRelay HOME PAGE'S DISPLAY ROUTE, NOT FOR INTEGRATION: build on the matched boards. One live football arbitrage and five back/lay pairs, worked out from the <c>dutching</c> and <c>standard</c> boards. Each arb leg, and each pair's <c>back</c> and <c>lay</c>, carries <c>link</c>: that venue's page for the event as the board carries it, https only, left out where the board has none; no other field holds a link. <c>arb</c>: football <c>h2h</c> only, kick-off at least 10 minutes away, one dutch's back legs covering the home team, <c>Draw</c> and the away team once each at three different bookmakers, rated 100 lay, at most 125 % and still winning after the exchange's commission (5 % on <c>betfair_exchange</c>, 2 % on any other: back × (1 − c) &gt; lay − c), else that outcome shows none; at most one per event, the five with the highest 100 × back ÷ lay, best first; [] when none passes. <c>selection</c> is the outcome's name with its line when the name lacks it (<c>Over 2.5</c>); a racing pair carries <c>venue</c> in place of the teams. <c>generated_at</c> is the older board's <c>processed_at</c>: the data's age (the reply's own time when no board is held). While boards warm it answers <c>arb</c> null and <c>pairs</c> [] in a 200. KEYLESS: the per-address shield only, a key header is ignored, no token is spent. <c>Cache-Control: public, max-age=10</c>; <c>ETag</c> the content label, 304 on a match; <c>Access-Control-Allow-Origin: *</c> on every reply, refusals and errors included. Plain JSON (never gzip).
-    /// </remarks>
-    public Task<Spotlight> GetSpotlight(GetSpotlightRequest request,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default) =>
-        _rawClient.Execute(
-            _server.Default("/v2/spotlight"),
-            [],
-            [new Param("region", request.Region)],
-            [],
-            HttpMethod.Get,
-            EmptyBody.Instance,
-            JsonResponse.Create<Spotlight>(),
-            GetSpotlightError.Response,
-            AuthScheme.None,
-            requestOptions,
-            cancellationToken);
-
-    /// <summary>
-    /// getStatus
-    /// </summary>
-    /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
-    /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Status2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="StatusOddsRelayServiceApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetStatusError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Per product the region serves: <c>ok</c>, <c>slow</c> or <c>stale</c>, judged on each board's odds age (not servable or not held is <c>stale</c>). While boards warm every product reads <c>stale</c> in a 200. KEYLESS: the per-address shield only, a key header is ignored, no token is spent. <c>Cache-Control: public, max-age=10</c> on a 200; <c>Access-Control-Allow-Origin: *</c> on every reply, refusals and errors included. Plain JSON (never gzip).
     /// </remarks>
-    public Task<Status2> GetStatus(GetStatusRequest request,
+    public Task<StatusOddsRelayServiceApi> GetStatus(GetStatusRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -182,7 +155,7 @@ public sealed class Service
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<Status2>(),
+            JsonResponse.Create<StatusOddsRelayServiceApi>(),
             GetStatusError.Response,
             AuthScheme.None,
             requestOptions,

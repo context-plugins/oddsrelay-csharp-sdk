@@ -16,17 +16,17 @@ public sealed record GetRawBoardRequest
     /// <summary>
     /// <c>envelope</c> (default): <c>{meta, data}</c>. <c>bare</c>: the <c>data</c> array alone, <c>meta</c> moved to <c>X-*</c> headers.
     /// </summary>
-    public FormatVariantXdiqbb? Format { get; init; }
+    public Format Format { get; init; } = Format.Envelope;
 
     /// <summary>
     /// <c>decimal</c> (default) or <c>american</c> (a signed integer; null for a price at or below 1.0). <c>standard</c> and <c>dutching</c> serve decimal only: anything else is 400.
     /// </summary>
-    public OddsFormatVariantAcddzc? OddsFormat { get; init; }
+    public OddsFormat OddsFormat { get; init; } = OddsFormat.Decimal;
 
     /// <summary>
     /// <c>iso</c> (default, ISO-8601 UTC) or <c>unix</c> (integer epoch seconds) for <c>commence_time</c>, <c>processed_at</c> and <c>last_update</c>. <c>standard</c> and <c>dutching</c> serve iso only: anything else is 400.
     /// </summary>
-    public DateFormatVariantYtqjes? DateFormat { get; init; }
+    public DateFormat DateFormat { get; init; } = DateFormat.Iso;
 
     /// <summary>
     /// Comma-separated, at most 20: a sport key, a prefix of one, or a sport name raw serves, lowercased. Unknown is 400 <c>unknown_sport</c> with <c>valid</c>. Inside your account's raw scope: a key or prefix starting with a scope sport, a sport name only when it equals one (send <c>soccer</c>, not <c>football</c>); outside, 403 <c>sport_not_in_plan</c> with <c>valid</c>; left out, trimmed to the scope.
@@ -81,17 +81,17 @@ public sealed record GetRawBoardRequest
     /// <summary>
     /// <c>true</c>: exchanges only. <c>true</c> or <c>false</c>, else 400.
     /// </summary>
-    public BookmakersOnlyGetRawBoard? ExchangesOnly { get; init; }
+    public ExchangesOnly? ExchangesOnly { get; init; }
 
     /// <summary>
     /// <c>true</c>: each venue's <c>link</c> (its primary event page; left out when it has none). Default <c>false</c>. <c>true</c> or <c>false</c>, else 400.
     /// </summary>
-    public BookmakersOnlyVariantQidgfg? IncludeLinks { get; init; }
+    public IncludeLinks IncludeLinks { get; init; } = IncludeLinks.False;
 
     /// <summary>
     /// <c>false</c>: leave out <c>available</c> beside an exchange's <c>lay_price</c>. Default <c>true</c>. <c>true</c> or <c>false</c>, else 400.
     /// </summary>
-    public BookmakersOnlyVariantVgaztr? IncludeLiquidity { get; init; }
+    public IncludeLiquidity IncludeLiquidity { get; init; } = IncludeLiquidity.True;
 
     /// <summary>
     /// The previous page's <c>meta.next_cursor</c> (or <c>X-Next-Cursor</c>). A cursor is bound to no account and expires 300 s after it was issued: 400 <c>cursor expired: start again from the first page</c>; any other shape 400 <c>cursor not recognised: start again from the first page</c>.

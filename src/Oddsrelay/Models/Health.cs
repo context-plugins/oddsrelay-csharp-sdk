@@ -9,8 +9,11 @@ namespace Oddsrelay.Models;
 
 public record Health
 {
+    /// <summary>
+    /// <c>degraded</c> when a board is past the age bound (<c>stale_boards</c>) or cannot be served (<c>missing_boards</c>). Still HTTP 200.
+    /// </summary>
     [JsonPropertyName("status")]
-    public required Status21 Status
+    public required StatusHealth Status
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));
