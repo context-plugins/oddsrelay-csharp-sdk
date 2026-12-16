@@ -9,8 +9,9 @@ namespace Oddsrelay.Models;
 /// </summary>
 public record ErrorWithCost
 {
+    [JsonInclude]
     [JsonPropertyName("code")]
-    public string Code { get; } = "insufficient_tokens";
+    public string Code { get; private init; } = "insufficient_tokens";
 
     [JsonPropertyName("message")]
     public required string Message

@@ -12,6 +12,7 @@ Accessor: `client.Service` · Source: `src/Oddsrelay/Api/Service.cs` · 5 operat
 - **Signature**: `GetCoverage(GetCoverageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `region` ← `Region`
 - **Returns**: `V2CoverageResponse`
+- **Result**: `Task<ApiResult<V2CoverageResponse, GetCoverageError>> GetCoverageAsResult(GetCoverageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCoverageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError400([NotNullWhen(true)] out Error400? value)` [400] · `TryGetError401([NotNullWhen(true)] out Error401? value)` [401] · `TryGetError403OddsRelayDiscoveryApi([NotNullWhen(true)] out Error403OddsRelayDiscoveryApi? value)` [403] · `TryGetError404OddsRelayServiceApi([NotNullWhen(true)] out Error404OddsRelayServiceApi? value)` [404] · `TryGetError429([NotNullWhen(true)] out Error429? value)` [429] · `TryGetError500([NotNullWhen(true)] out Error500? value)` [500] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [502] · `TryGetError503OddsRelayDiscoveryApi([NotNullWhen(true)] out Error503OddsRelayDiscoveryApi? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.Service` · Source: `src/Oddsrelay/Api/Service.cs` · 5 operat
 - **Auth**: `options.BearerAuth` OR `options.ApiKeyHeader`
 - **Signature**: `GetHealth(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `Health`
+- **Result**: `Task<ApiResult<Health, GetHealthError>> GetHealthAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHealthError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError400([NotNullWhen(true)] out Error400? value)` [400] · `TryGetError401([NotNullWhen(true)] out Error401? value)` [401] · `TryGetError403OddsRelayDiscoveryApi([NotNullWhen(true)] out Error403OddsRelayDiscoveryApi? value)` [403] · `TryGetError429([NotNullWhen(true)] out Error429? value)` [429] · `TryGetError500([NotNullWhen(true)] out Error500? value)` [500] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [502] · `TryGetError503OddsRelayDiscoveryApi([NotNullWhen(true)] out Error503OddsRelayDiscoveryApi? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -51,6 +53,7 @@ Accessor: `client.Service` · Source: `src/Oddsrelay/Api/Service.cs` · 5 operat
 
 - **Signature**: `GetLiveness(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, GetLivenessError>> GetLivenessAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetLivenessError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [502] · `TryGetString([NotNullWhen(true)] out string? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -62,6 +65,7 @@ Accessor: `client.Service` · Source: `src/Oddsrelay/Api/Service.cs` · 5 operat
 
 - **Signature**: `GetOpenApi(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, GetOpenApiError>> GetOpenApiAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetOpenApiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError400([NotNullWhen(true)] out Error400? value)` [400] · `TryGetError429([NotNullWhen(true)] out Error429? value)` [429] · `TryGetError500([NotNullWhen(true)] out Error500? value)` [500] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [502] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -77,6 +81,7 @@ Accessor: `client.Service` · Source: `src/Oddsrelay/Api/Service.cs` · 5 operat
 - **Signature**: `GetStatus(GetStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `region` ← `Region`
 - **Returns**: `StatusOddsRelayServiceApi`
+- **Result**: `Task<ApiResult<StatusOddsRelayServiceApi, GetStatusError>> GetStatusAsResult(GetStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetStatusError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError400([NotNullWhen(true)] out Error400? value)` [400] · `TryGetError404OddsRelayServiceApi([NotNullWhen(true)] out Error404OddsRelayServiceApi? value)` [404] · `TryGetError429([NotNullWhen(true)] out Error429? value)` [429] · `TryGetError500([NotNullWhen(true)] out Error500? value)` [500] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [502] · `TryGetError503OddsRelayDiscoveryApi([NotNullWhen(true)] out Error503OddsRelayDiscoveryApi? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -120,7 +120,7 @@ var options = new OddsrelayClientOptions { BearerAuthProvider = async ct => awai
 
 When a server answers `401 Unauthorized`:
 
-- A call with a static credential (bearer token, API key, basic auth) is not retried; a provider, if you set one, is asked again on the next call, not on this one. A throwing operation raises `ApiException` with `StatusCode` 401.
+- A call with a static credential (bearer token, API key, basic auth) is not retried; a provider, if you set one, is asked again on the next call, not on this one. A throwing operation raises `ApiException` with `StatusCode` 401; a result-returning `…AsResult` sibling hands it back as the result's `StatusCode`.
 
 ### Required and optional auth
 
@@ -181,7 +181,7 @@ This SDK ships a generated **SDK map** — [`sdk-map.md`](sdk-map.md) plus the [
 
 Model shapes — record fields with their JSON wire names, enum member names and wire values, `OneOf`/`AnyOf` union variants — are **not** duplicated in the map. Take the path from the operation's Type sources table and read the declaring file; it is the single source of truth and cannot go stale against the code.
 
-**Each operation row states what is specific to that operation.** The SDK-wide defaults are stated once in [`sdk-map.md`](sdk-map.md) — throw-only (no `Result`-style no-throw variants), no pagination, the four fixed `RawError` accessors, the `Default` server group — and a row appears only where its operation departs from one. A row silent on pagination is telling you that operation has none.
+**Each operation row states what is specific to that operation.** The SDK-wide defaults are stated once in [`sdk-map.md`](sdk-map.md) — a throwing form and an `…AsResult` sibling per operation, no pagination, the four fixed `RawError` accessors, the `Default` server group — and a row appears only where its operation departs from one. A row silent on pagination is telling you that operation has none.
 
 The **HTTP verb and route**, and the endpoint's **behavioural prose**, live on the operation itself, in the source file named at the top of its operations page. Read them there when something needs them — wiring a mock, reading a provider log, or settling a rule about what you must pass.
 
@@ -280,7 +280,7 @@ HTTP GET … retrying in 00:00:01.2140000 (retry 1/3): 503 ServiceUnavailable
 
 ## Error Handling
 
-Operations throw when the server answers with an error status. `TError` is the operation's error type from the spec — `RawError` (the status code plus the raw body) when the spec declares none.
+Operations throw when the server answers with an error status. Each also comes in a result-returning form — an `…AsResult` sibling — which hands you the same error as a value instead of throwing it. `TError` is the operation's error type from the spec — `RawError` (the status code plus the raw body) when the spec declares none.
 
 ```csharp
 using Oddsrelay.Core.Exceptions;   // the exception family
@@ -294,11 +294,25 @@ catch (ApiException<GetPricingError> ex)
 {
     // "GET <server>/v2/pricing returned 400 (BadRequest)."
     Console.Error.WriteLine(ex.Message);
-    if (ex.Error.TryGetError400(out var error400))
+    if (ex.Error.TryGetError400(out var error400Value))
     {
-        // TODO: handle 'error400' of type Error400
+        // TODO: handle 'error400Value' of type Error400
     }
 }
+
+var result = await client.AccountApi.GetPricingAsResult();
+var outcome =
+    result.Match(
+        onSuccess: _ => "succeeded",
+        onFailure: error => error.Match(
+            onError400: error400Value => "TODO: handle 'error400Value' of type Error400",
+            onError401: error401Value => "TODO: handle 'error401Value' of type Error401",
+            onError403: error403Value => "TODO: handle 'error403Value' of type Error403",
+            onError429: error429Value => "TODO: handle 'error429Value' of type Error429",
+            onError500: error500Value => "TODO: handle 'error500Value' of type Error500",
+            onError503: error503Value => "TODO: handle 'error503Value' of type Error503",
+            onNoContent: noContentValue => "TODO: handle 'noContentValue' of type RawError",
+            otherwise: raw => $"undeclared {(int)raw.StatusCode}: {raw.ReadAsString()}"));
 ```
 
 `Match` on an error type is exhaustive: one `on{Arm}` arm per body the operation declares, each receiving the parsed body, and a last `otherwise` arm that receives the `RawError` (status code plus raw body) of a status the operation does not declare, such as a gateway's 502. An arm is a body, not a status: statuses that share a body share an arm, and the status itself is on `result.StatusCode` or `ex.StatusCode`. `TryGet{Arm}` reads one arm when that is all you need, as in the `catch` above; `TryGetRawError` is the accessor behind `otherwise`.
@@ -315,7 +329,7 @@ Everything the SDK raises for a call derives from `SdkException`, which carries 
 | `SdkTimeoutException` | An attempt, the transport, or a Server-Sent Events stream went silent (derives from `SdkConnectionException`) | `Timeout` |
 | `AuthSchemeException` | A required credential is not configured, a provider returned nothing, or a credential could not be applied — for example the OAuth2 token endpoint refused it or did not answer | `SchemeFailures` |
 
-Catch from specific to general: `ApiException` means the server answered, `SdkConnectionException` means it did not, and `SdkException` is everything the SDK raises. Your own cancellation surfaces as the usual `OperationCanceledException`, never wrapped.
+Catch from specific to general: `ApiException` means the server answered, `SdkConnectionException` means it did not, and `SdkException` is everything the SDK raises. Your own cancellation surfaces as the usual `OperationCanceledException`, never wrapped. The result-returning methods still throw for everything except an error status. They also throw `ResponseDeserializationException` for an error status whose body does not match its declared type.
 
 ---
 

@@ -8,8 +8,9 @@ namespace Oddsrelay.Models;
 
 public record RawMeta
 {
+    [JsonInclude]
     [JsonPropertyName("feed_type")]
-    public string FeedType { get; } = "raw";
+    public string FeedType { get; private init; } = "raw";
 
     [JsonPropertyName("region")]
     public required string Region

@@ -58,8 +58,9 @@ public record MatchedMeta
     [JsonPropertyName("count")]
     public required int Count { get; init; }
 
+    [JsonInclude]
     [JsonPropertyName("version")]
-    public string Version { get; } = "v2";
+    public string Version { get; private init; } = "v2";
 
     [JsonPropertyName("next_cursor")]
     public required string? NextCursor { get; init; }

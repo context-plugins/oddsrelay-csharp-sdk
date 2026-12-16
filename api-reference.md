@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -49,6 +49,30 @@ catch (ApiException<GetPricingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccountApi.GetPricingAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PriceTable
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError400(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error400
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -57,6 +81,8 @@ catch (ApiException<GetPricingError> ex)
 **OnSuccess**: <code>[PriceTable](src/Oddsrelay/Models/PriceTable.cs)</code>
 
 **OnError**: <code>[ApiException](src/Oddsrelay/Core/Exceptions/ApiException.cs)&lt;[GetPricingError](src/Oddsrelay/Errors/GetPricingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PriceTable, GetPricingError&gt;&gt; GetPricingAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -105,6 +131,30 @@ catch (ApiException<GetUsageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccountApi.GetUsageAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Usage
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError400(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error400
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -113,6 +163,8 @@ catch (ApiException<GetUsageError> ex)
 **OnSuccess**: <code>[Usage](src/Oddsrelay/Models/Usage.cs)</code>
 
 **OnError**: <code>[ApiException](src/Oddsrelay/Core/Exceptions/ApiException.cs)&lt;[GetUsageError](src/Oddsrelay/Errors/GetUsageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Usage, GetUsageError&gt;&gt; GetUsageAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -165,6 +217,30 @@ catch (ApiException<ListBookmakersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Discovery.ListBookmakersAsResult(new ListBookmakersRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type V2BookmakersResponseListBookmakers
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError400(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error400
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -183,6 +259,8 @@ catch (ApiException<ListBookmakersError> ex)
 **OnSuccess**: <code>[V2BookmakersResponseListBookmakers](src/Oddsrelay/Models/AnyOf/V2BookmakersResponseListBookmakers.cs)</code>
 
 **OnError**: <code>[ApiException](src/Oddsrelay/Core/Exceptions/ApiException.cs)&lt;[ListBookmakersError](src/Oddsrelay/Errors/ListBookmakersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;V2BookmakersResponseListBookmakers, ListBookmakersError&gt;&gt; ListBookmakersAsResult(ListBookmakersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -237,6 +315,36 @@ catch (ApiException<ListEventsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Discovery.ListEventsAsResult(new ListEventsRequest
+{
+    Sport = "tennis",
+    Region = "uk",
+    CommenceTimeFrom = "2026-09-17T12:00:00Z",
+    CommenceTimeTo = "2026-09-17T23:59:59Z",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type V2EventsResponseListEvents
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError400(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error400
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -255,6 +363,8 @@ catch (ApiException<ListEventsError> ex)
 **OnSuccess**: <code>[V2EventsResponseListEvents](src/Oddsrelay/Models/AnyOf/V2EventsResponseListEvents.cs)</code>
 
 **OnError**: <code>[ApiException](src/Oddsrelay/Core/Exceptions/ApiException.cs)&lt;[ListEventsError](src/Oddsrelay/Errors/ListEventsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;V2EventsResponseListEvents, ListEventsError&gt;&gt; ListEventsAsResult(ListEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -303,6 +413,30 @@ catch (ApiException<ListRegionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Discovery.ListRegionsAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Regions
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError400(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error400
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -311,6 +445,8 @@ catch (ApiException<ListRegionsError> ex)
 **OnSuccess**: <code>[Regions](src/Oddsrelay/Models/Regions.cs)</code>
 
 **OnError**: <code>[ApiException](src/Oddsrelay/Core/Exceptions/ApiException.cs)&lt;[ListRegionsError](src/Oddsrelay/Errors/ListRegionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Regions, ListRegionsError&gt;&gt; ListRegionsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -359,6 +495,30 @@ catch (ApiException<ListSportsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Discovery.ListSportsAsResult(new ListSportsRequest { Region = "uk" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type V2SportsResponseListSports
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError400(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error400
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -377,6 +537,8 @@ catch (ApiException<ListSportsError> ex)
 **OnSuccess**: <code>[V2SportsResponseListSports](src/Oddsrelay/Models/AnyOf/V2SportsResponseListSports.cs)</code>
 
 **OnError**: <code>[ApiException](src/Oddsrelay/Core/Exceptions/ApiException.cs)&lt;[ListSportsError](src/Oddsrelay/Errors/ListSportsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;V2SportsResponseListSports, ListSportsError&gt;&gt; ListSportsAsResult(ListSportsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -449,6 +611,42 @@ catch (ApiException<GetMatchedBoardError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Odds.GetMatchedBoardAsResult(new GetMatchedBoardRequest
+{
+    Type = TypeGetMatchedBoard.Standard,
+    Region = "uk",
+    Quote = "true",
+    Sports = "tennis",
+    Bookmakers = "william_hill",
+    Exchanges = "betfair_exchange",
+    Markets = "h2h",
+    CommenceTimeFrom = "2026-09-17T12:00:00Z",
+    CommenceTimeTo = "2026-09-17T23:59:59Z",
+    AcceptEncoding = "gzip",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type V2OddsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError400(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error400
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -467,6 +665,8 @@ catch (ApiException<GetMatchedBoardError> ex)
 **OnSuccess**: <code>[V2OddsResponse](src/Oddsrelay/Models/AnyOf/V2OddsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Oddsrelay/Core/Exceptions/ApiException.cs)&lt;[GetMatchedBoardError](src/Oddsrelay/Errors/GetMatchedBoardError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;V2OddsResponse, GetMatchedBoardError&gt;&gt; GetMatchedBoardAsResult(GetMatchedBoardRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -535,6 +735,42 @@ catch (ApiException<GetRawBoardError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Odds.GetRawBoardAsResult(new GetRawBoardRequest
+{
+    Region = "uk",
+    Sports = "tennis",
+    Bookmakers = "betfair_exchange",
+    RequireBookmakers = "sky_bet,paddy_power,william_hill,ladbrokes,betfred,bet365",
+    Markets = "h2h",
+    CommenceTimeFrom = "2026-09-17T12:00:00Z",
+    CommenceTimeTo = "2026-09-17T23:59:59Z",
+    UpdatedSince = "2026-09-17T02:20:00Z",
+    Quote = "true",
+    AcceptEncoding = "gzip",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type V2OddsRawResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError400(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error400
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -553,6 +789,8 @@ catch (ApiException<GetRawBoardError> ex)
 **OnSuccess**: <code>[V2OddsRawResponse](src/Oddsrelay/Models/AnyOf/V2OddsRawResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Oddsrelay/Core/Exceptions/ApiException.cs)&lt;[GetRawBoardError](src/Oddsrelay/Errors/GetRawBoardError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;V2OddsRawResponse, GetRawBoardError&gt;&gt; GetRawBoardAsResult(GetRawBoardRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -606,6 +844,35 @@ catch (ApiException<GetRawEventError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Odds.GetRawEventAsResult(new GetRawEventRequest
+{
+    Id = "or_evt_da71d5873e85",
+    Region = "uk",
+    Quote = "true",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type V2OddsEventResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError400(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error400
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -624,6 +891,8 @@ catch (ApiException<GetRawEventError> ex)
 **OnSuccess**: <code>[V2OddsEventResponse](src/Oddsrelay/Models/AnyOf/V2OddsEventResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Oddsrelay/Core/Exceptions/ApiException.cs)&lt;[GetRawEventError](src/Oddsrelay/Errors/GetRawEventError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;V2OddsEventResponse, GetRawEventError&gt;&gt; GetRawEventAsResult(GetRawEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -676,6 +945,30 @@ catch (ApiException<GetCoverageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Service.GetCoverageAsResult(new GetCoverageRequest { Region = "uk" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type V2CoverageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError400(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error400
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -694,6 +987,8 @@ catch (ApiException<GetCoverageError> ex)
 **OnSuccess**: <code>[V2CoverageResponse](src/Oddsrelay/Models/AnyOf/V2CoverageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Oddsrelay/Core/Exceptions/ApiException.cs)&lt;[GetCoverageError](src/Oddsrelay/Errors/GetCoverageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;V2CoverageResponse, GetCoverageError&gt;&gt; GetCoverageAsResult(GetCoverageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -742,6 +1037,30 @@ catch (ApiException<GetHealthError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Service.GetHealthAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Health
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError400(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error400
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -750,6 +1069,8 @@ catch (ApiException<GetHealthError> ex)
 **OnSuccess**: <code>[Health](src/Oddsrelay/Models/Health.cs)</code>
 
 **OnError**: <code>[ApiException](src/Oddsrelay/Core/Exceptions/ApiException.cs)&lt;[GetHealthError](src/Oddsrelay/Errors/GetHealthError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Health, GetHealthError&gt;&gt; GetHealthAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -798,6 +1119,30 @@ catch (ApiException<GetLivenessError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Service.GetLivenessAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -806,6 +1151,8 @@ catch (ApiException<GetLivenessError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/Oddsrelay/Core/Exceptions/ApiException.cs)&lt;[GetLivenessError](src/Oddsrelay/Errors/GetLivenessError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, GetLivenessError&gt;&gt; GetLivenessAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -854,6 +1201,30 @@ catch (ApiException<GetOpenApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Service.GetOpenApiAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError400(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error400
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -862,6 +1233,8 @@ catch (ApiException<GetOpenApiError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Oddsrelay/Core/Exceptions/ApiException.cs)&lt;[GetOpenApiError](src/Oddsrelay/Errors/GetOpenApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, GetOpenApiError&gt;&gt; GetOpenApiAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -910,6 +1283,30 @@ catch (ApiException<GetStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Service.GetStatusAsResult(new GetStatusRequest { Region = "uk" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StatusOddsRelayServiceApi
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError400(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error400
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -928,6 +1325,8 @@ catch (ApiException<GetStatusError> ex)
 **OnSuccess**: <code>[StatusOddsRelayServiceApi](src/Oddsrelay/Models/StatusOddsRelayServiceApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/Oddsrelay/Core/Exceptions/ApiException.cs)&lt;[GetStatusError](src/Oddsrelay/Errors/GetStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StatusOddsRelayServiceApi, GetStatusError&gt;&gt; GetStatusAsResult(GetStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

@@ -11,6 +11,7 @@ Accessor: `client.AccountApi` · Source: `src/Oddsrelay/Api/AccountApi.cs` · 2 
 - **Auth**: `options.BearerAuth` OR `options.ApiKeyHeader`
 - **Signature**: `GetPricing(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `PriceTable`
+- **Result**: `Task<ApiResult<PriceTable, GetPricingError>> GetPricingAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetPricingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError400([NotNullWhen(true)] out Error400? value)` [400] · `TryGetError401([NotNullWhen(true)] out Error401? value)` [401] · `TryGetError403([NotNullWhen(true)] out Error403? value)` [403] · `TryGetError429([NotNullWhen(true)] out Error429? value)` [429] · `TryGetError500([NotNullWhen(true)] out Error500? value)` [500] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [502] · `TryGetError503([NotNullWhen(true)] out Error503? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.AccountApi` · Source: `src/Oddsrelay/Api/AccountApi.cs` · 2 
 - **Auth**: `options.BearerAuth` OR `options.ApiKeyHeader`
 - **Signature**: `GetUsage(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `Usage`
+- **Result**: `Task<ApiResult<Usage, GetUsageError>> GetUsageAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetUsageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError400([NotNullWhen(true)] out Error400? value)` [400] · `TryGetError401([NotNullWhen(true)] out Error401? value)` [401] · `TryGetError403([NotNullWhen(true)] out Error403? value)` [403] · `TryGetError429([NotNullWhen(true)] out Error429? value)` [429] · `TryGetError500([NotNullWhen(true)] out Error500? value)` [500] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [502] · `TryGetError503([NotNullWhen(true)] out Error503? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

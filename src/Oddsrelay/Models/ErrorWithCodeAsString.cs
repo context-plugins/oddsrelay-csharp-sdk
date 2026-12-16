@@ -12,8 +12,9 @@ public record ErrorWithCodeAsString
     /// <summary>
     /// Stable machine code; branch on this, never on <c>message</c>.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("code")]
-    public string Code { get; } = "internal_error";
+    public string Code { get; private init; } = "internal_error";
 
     /// <summary>
     /// Human text; may change.
